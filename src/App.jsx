@@ -4,6 +4,8 @@ import viteLogo from '/vite.svg'
 // import './App.css'
 
 import Loader from './components/Loader'
+// import viteLogo from '/vite.svg'
+// import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
