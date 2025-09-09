@@ -2,16 +2,12 @@
 import React from 'react';
 import styled from 'styled-components';
 import '../styles/Loader.css';
-import logo from '../assets/logo.png';
+import colors from '../constants/colors';
 
 const Loader = () => {
   return (
     <StyledWrapper>
       <div className="loader-container">
-        <div className="logo-section">
-          <img src={logo} alt="CSI Logo" className="logo" />
-          <h1 className="csi-text">CSI VIT Pune</h1>
-        </div>
         <div className="loader">
           <div className="loader-square" />
           <div className="loader-square" />
@@ -45,30 +41,6 @@ const StyledWrapper = styled.div`
     gap: 30px;
   }
 
-  .logo-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-    z-index: 10;
-  }
-
-  .logo {
-    width: 80px;
-    height: 80px;
-    object-fit: contain;
-  }
-
-  .csi-text {
-    color: #ffffff;
-    font-family: 'Arial', sans-serif;
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-align: center;
-    margin: 0;
-  }
-
   .loader {
    position: relative;
    width: 96px;
@@ -85,12 +57,12 @@ const StyledWrapper = styled.div`
    height: 28px;
    margin: 2px;
    border-radius: 4px;
-   background: linear-gradient(45deg, #8B0000, #A52A2A);
+   background: ${colors.primary};
    background-size: cover;
    background-position: center;
    background-attachment: fixed;
    animation: square-animation 10s ease-in-out infinite both;
-   box-shadow: 0 0 10px rgba(139, 0, 0, 0.4);
+   box-shadow: 0 0 10px ${colors.primary}66;
   }
 
   .loader-square:nth-of-type(0) {
