@@ -15,7 +15,7 @@ import {
   Users,
   Sparkles,
 } from "lucide-react";
-import image from "../hero.jpg";
+import image from "../assets/Team_2024-25.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -150,11 +150,10 @@ function MagneticButton({ children, className = "", ...props }) {
   );
 }
 
-export default function Hero() {
+export default function HeroSection() {
   const root = useRef(null);
   const heroTitleRef = useRef(null);
   const heroSubRef = useRef(null);
-  const loaderRef = useRef(null);
   const cursorDot = useRef(null);
   const cursorRing = useRef(null);
 
@@ -370,27 +369,6 @@ export default function Hero() {
         style={{ transform: "translate3d(-100px,-100px,0)" }}
         aria-hidden
       />
-
-      {/* Loader */}
-      <div
-        id="loader"
-        ref={loaderRef}
-        className="fixed inset-0 z-[999] grid place-items-center bg-white"
-        aria-hidden={false}
-      >
-        <div className="flex flex-col items-center gap-4">
-          <div className="logo-wrap inline-grid place-items-center rounded-2xl bg-gradient-to-br from-indigo-600 to-sky-400 p-4 shadow-xl">
-            <Sparkles className="h-7 w-7 text-white" />
-          </div>
-          <div className="flex items-center gap-2 text-sm font-semibold tracking-tight text-slate-700">
-            <div className="dot h-2 w-2 rounded-full bg-[#a54657] animate-bounce" />
-            <div className="dot h-2 w-2 rounded-full bg-pink-500 animate-bounce" />
-            <div className="dot h-2 w-2 rounded-full bg-rose-400 animate-bounce" />
-
-            <span>Loading CSI — VIT Pune</span>
-          </div>
-        </div>
-      </div>
 
       {/* HERO */}
       <section
