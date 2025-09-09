@@ -8,5 +8,3 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 )
 
-const splash = document.getElementById("splash-screen");
-if (splash) splash.remove();

@@ -1,10 +1,24 @@
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import styled from 'styled-components';
 import '../styles/Loader.css';
 import colors from '../constants/colors';
 
 const Loader = () => {
+  useEffect(() => {
+    // Prevent scrolling during loading
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    document.body.classList.add('hide-scrollbar');
+    
+    return () => {
+      // Restore scrolling when component unmounts
+      document.body.style.overflow = 'unset';
+      document.documentElement.style.overflow = 'unset';
+      document.body.classList.remove('hide-scrollbar');
+    };
+  }, []);
+
   return (
     <StyledWrapper>
       <div className="loader-container">
@@ -33,6 +47,14 @@ const StyledWrapper = styled.div`
   justify-content: center;
   align-items: center;
   z-index: 9999;
+  overflow: hidden;
+  
+  /* Additional scrollbar prevention */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 
   .loader-container {
     display: flex;
@@ -58,43 +80,36 @@ const StyledWrapper = styled.div`
    margin: 2px;
    border-radius: 4px;
    background: ${colors.primary};
-   background-size: cover;
-   background-position: center;
-   background-attachment: fixed;
-   animation: square-animation 10s ease-in-out infinite both;
+   animation: square-animation 4s ease-in-out infinite both;
    box-shadow: 0 0 10px ${colors.primary}66;
   }
 
-  .loader-square:nth-of-type(0) {
+  .loader-square:nth-child(1) {
    animation-delay: 0s;
   }
 
-  .loader-square:nth-of-type(1) {
-   animation-delay: -1.4285714286s;
+  .loader-square:nth-child(2) {
+   animation-delay: -0.285s;
   }
 
-  .loader-square:nth-of-type(2) {
-   animation-delay: -2.8571428571s;
+  .loader-square:nth-child(3) {
+   animation-delay: -0.571s;
   }
 
-  .loader-square:nth-of-type(3) {
-   animation-delay: -4.2857142857s;
+  .loader-square:nth-child(4) {
+   animation-delay: -0.857s;
   }
 
-  .loader-square:nth-of-type(4) {
-   animation-delay: -5.7142857143s;
+  .loader-square:nth-child(5) {
+   animation-delay: -1.142s;
   }
 
-  .loader-square:nth-of-type(5) {
-   animation-delay: -7.1428571429s;
+  .loader-square:nth-child(6) {
+   animation-delay: -1.428s;
   }
 
-  .loader-square:nth-of-type(6) {
-   animation-delay: -8.5714285714s;
-  }
-
-  .loader-square:nth-of-type(7) {
-   animation-delay: -10s;
+  .loader-square:nth-child(7) {
+   animation-delay: -1.714s;
   }
 
 
