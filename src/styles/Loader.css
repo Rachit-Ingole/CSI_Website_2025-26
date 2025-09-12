@@ -1,4 +1,4 @@
-/* From Uiverse.io by ZacharyCrespin */ 
+/* From Uiverse.io by ZacharyCrespin (tuned to keep constant size) */ 
 @keyframes square-animation {
  0% {
   left: 0;
@@ -84,5 +84,11 @@
   left: 0;
   top: 0;
  }
+}
+
+/* Ensure the loader never triggers scrollbars */
+.loader,
+.loader-container {
+  overflow: hidden;
 }
  
