@@ -23,14 +23,14 @@ const Navbar = () => {
       <motion.div
         layout
         transition={{ type: "spring", stiffness: 250, damping: 22 }}
-        className={`flex items-center bg-[#a54657] ${isExpanded ? "rounded-2xl px-4 py-2" : "rounded-full p-2"
+        className={`flex items-center bg-[#a54657] ${isExpanded ? "rounded-2xl px-4 py-1" : "rounded-full p-2"
           }`}
       >
         {/* Left Nav */}
         <AnimatePresence>
           {isExpanded && (
             <motion.nav
-              className="flex space-x-3 mr-4"
+              className="flex overflow-hidden space-x-3 mr-4 p-2"
               initial="hidden"
               animate="visible"
               exit="exit"
@@ -63,7 +63,7 @@ const Navbar = () => {
           onClick={toggleNavbar}
           whileTap={{ scale: 0.9 }}
           whileHover={{ rotate: 15, scale: 1.05 }}
-          className="p-2 rounded-full bg-white/30 hover:bg-white/40 
+          className="p-2 rounded-full bg-black 
                      border-2 border-red-300 hover:border-red-400 
                      shadow-md hover:shadow-red-400/50 
                      transition-all duration-300"
@@ -71,7 +71,7 @@ const Navbar = () => {
           <motion.img
             src={logo}
             alt="Logo"
-            className="w-8 h-8"
+            className="w-8 h-8 -translate-x-1"
             animate={{ rotate: isExpanded ? 360 : 0 }}
             transition={{ duration: 0.8, ease: "easeInOut" }}
           />
@@ -81,7 +81,7 @@ const Navbar = () => {
         <AnimatePresence>
           {isExpanded && (
             <motion.nav
-              className="flex space-x-3 ml-4"
+              className="flex overflow-hidden space-x-3 ml-4 p-2"
               initial="hidden"
               animate="visible"
               exit="exit"
