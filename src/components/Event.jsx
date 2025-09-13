@@ -158,7 +158,7 @@ export default function EventCarousel() {
                         key={i}
                         ref={(el) => (cardsRef.current[i] = el)}
                         className={`group absolute inset-0 w-full h-full text-white overflow-hidden transition-all duration-700 flex-shrink-0 ${i === activeIndex ? "opacity-100 scale-100" : "opacity-0 scale-95"
-                            } cursor-none`}
+                            }`}
                         onMouseEnter={() => cursorRef.current.classList.add("opacity-100")}
                         onMouseLeave={() => cursorRef.current.classList.remove("opacity-100")}
                     >
