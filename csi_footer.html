@@ -42,35 +42,37 @@
       top: 40%;
       left: 50%;
       transform: translate(-50%, -50%);
-      font-size: 5rem;
+      font-size: clamp(2rem, 8vw, 5rem);
       font-weight: 800;
       line-height: 1.2;
-     background: linear-gradient(90deg, rgba(251, 191, 36, 0.15), rgba(249, 115, 22, 0.15));
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.15), rgba(249, 115, 22, 0.15));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      white-space: nowrap;
+      white-space: normal; 
       z-index: 0;
       pointer-events: none;
       text-align: center;
+      max-width: 90%;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
     }
 
-.footer-watermark img {
-  display: block;
-  margin: 0 auto 1rem;
-  height: 60px;       
-  max-width: 100%;
-  opacity: 0.3;
-}
+    .footer-watermark img {
+      display: block;
+      margin: 0 auto 1rem;
+      height: 60px;
+      max-width: 100%;
+      opacity: 0.3;
+    }
 
-@media (min-width: 992px) {
-  .footer-watermark img {
-    height: 100px;   
-  }
-}
-
+    @media (min-width: 992px) {
+      .footer-watermark img {
+        height: 100px;
+      }
+    }
 
     .footer-watermark1 {
-      font-size: 3rem;
+      font-size: clamp(1.2rem, 4vw, 3rem);
       font-weight: 500;
       margin-top: 1rem;
     }
@@ -80,7 +82,7 @@
       margin: 0 auto;
       display: flex;
       justify-content: space-around;
-      gap: 6rem; /* increased horizontal spacing */
+      gap: 6rem;
       position: relative;
       z-index: 1;
     }
@@ -135,16 +137,20 @@
       font-size: 1.1rem;
     }
 
-    .social-links {
-    display: flex;
-    gap: 18px;
-    position: absolute;   
-    bottom: -2rem;         
-    left: 0;
-    right: 0;
-    justify-content: center; 
-}
+    .footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 3rem;
+      position: relative;
+      z-index: 2;
+    }
 
+    .social-links {
+      display: flex;
+      gap: 18px;
+      margin-left: 9rem; 
+    }
 
     .social-icon {
       display: flex;
@@ -185,47 +191,42 @@
     }
 
     /* Collaborate button */
-.collaborate-link {
-  display: block;
-  margin: 3rem 0 0 60rem;
-  text-align: center;
-  background: linear-gradient(45deg, #7B3F00, #ff6b00);
-  color: #fff;
-  font-weight: 600;
-  font-size: 1rem;
-  padding: 10px 16px;
-  border-radius: 12px;
-  text-decoration: none;
-  width: fit-content;
-  transition: all 0.3s ease;
-  z-index: 2;
-  position: relative;
-  overflow: hidden; /* needed for shine effect */
-}
+    .collaborate-link {
+      background: linear-gradient(45deg, #7B3F00, #ff6b00);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 10px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      width: fit-content;
+      transition: all 0.3s ease;
+      z-index: 2;
+      position: relative;
+      overflow: hidden;
+      margin-right: 8rem; 
+    }
 
-/* Hover animation */
-.collaborate-link:hover {
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 0 8px #ff6b00, 0 0 30px rgba(123, 63, 0, 0.6);
-}
+    .collaborate-link:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 0 8px #ff6b00, 0 0 30px rgba(123, 63, 0, 0.6);
+    }
 
-/* Shine effect */
-.collaborate-link::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -75%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(120deg, rgba(255,255,255,0.5), transparent);
-  transform: skewX(-20deg);
-  transition: left 0.6s ease;
-}
+    .collaborate-link::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(120deg, rgba(255,255,255,0.5), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.6s ease;
+    }
 
-.collaborate-link:hover::before {
-  left: 125%;
-}
-
+    .collaborate-link:hover::before {
+      left: 125%;
+    }
 
     .collaborate-link i {
       margin-left: 8px;
@@ -289,8 +290,17 @@
         text-align: center;
       }
 
+      .footer-actions {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
       .social-links {
-        justify-content: center;
+        margin-left: 0;
+      }
+
+      .collaborate-link {
+        margin-right: 0;
       }
     }
 
@@ -315,17 +325,16 @@
       }
 
       .footer-watermark {
-        font-size: 3rem;
+        font-size: 2.5rem;
       }
 
       .footer-watermark1 {
-        font-size: 1.5rem;
+        font-size: 1.2rem;
       }
 
       .collaborate-link {
         font-size: 0.9rem;
         padding: 8px 14px;
-        margin: 2rem auto;
       }
     }
 
@@ -363,12 +372,6 @@
       <div class="footer-section scroll-animation">
         <h3 class="footer-heading">About CSI</h3>
         <p>The Computer Society of India is a body of computer professionals that aims to advance the theory and practice of computer science and technology.</p>
-        <div class="social-links">
-          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
-          <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
-          <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
-          <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
-        </div>
       </div>
 
       <div class="footer-section scroll-animation delay-1">
@@ -392,10 +395,19 @@
       </div>
     </div>
 
-    <!-- Collaborate button -->
-    <a href="https://example.com/collaborate" class="collaborate-link scroll-animation">
-      Let's Collaborate! Share your ideas with us <i class="fas fa-arrow-right"></i>
-    </a>
+    <!-- Social + Collaborate on same line -->
+    <div class="footer-actions scroll-animation delay-1">
+      <div class="social-links">
+        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+      </div>
+
+      <a href="https://example.com/collaborate" class="collaborate-link scroll-animation">
+        Let's Collaborate!<i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
 
     <div class="footer-bottom">
       <p class="tagline">Made by CSI Web Development Team</p>
@@ -422,4 +434,4 @@
     window.addEventListener('scroll', checkScroll);
   </script>
 </body>
-</html> 
+</html>
