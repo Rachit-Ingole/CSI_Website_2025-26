@@ -316,8 +316,8 @@ export default function HeroSection() {
           gsap.to(ring, {
             x: pos.x - 18,
             y: pos.y - 18,
-            duration: 0.18,
-            ease: "power3.out",
+            duration: 0.01,
+            ease: "none",
           });
         };
         window.addEventListener("mousemove", move);
@@ -357,12 +357,7 @@ export default function HeroSection() {
       className="min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-indigo-200/60 selection:text-indigo-900"
     >
       {/* Custom cursor (large ring + dot) */}
-      <div
-        ref={cursorRing}
-        className="custom-cursor custom-cursor-ring pointer-events-none fixed z-[9999] h-9 w-9 rounded-full border border-slate-300/40 backdrop-blur-sm"
-        style={{ transform: "translate3d(-100px,-100px,0)" }}
-        aria-hidden
-      />
+     
       <div
         ref={cursorDot}
         className="custom-cursor custom-cursor-dot pointer-events-none fixed z-[10000] h-3 w-3 rounded-full bg-slate-900 shadow"
@@ -372,106 +367,137 @@ export default function HeroSection() {
 
       {/* HERO */}
       <section
-        id="home"
-        className="relative isolate overflow-hidden pt-28 md:pt-36 pb-20"
-      >
-        {/* background shapes */}
-        <div className="pointer-events-none absolute inset-0 -z-10">
-          <div className="blob absolute -left-24 top-8 h-64 w-64 rounded-full bg-[#a54657]/30 blur-3xl" />
-          <div className="blob absolute right-0 top-24 h-64 w-64 rounded-full bg-pink-200/60 blur-3xl" />
-          <div className="blob absolute -bottom-12 left-1/3 h-72 w-72 rounded-full bg-rose-200/60 blur-3xl" />
+  id="home"
+  className="relative isolate overflow-hidden pt-28 md:pt-36 pb-20"
+>
+  {/* background shapes */}
+  <div className="pointer-events-none absolute inset-0 -z-10">
+    <div className="blob absolute -left-24 top-8 h-64 w-64 rounded-full bg-[#a54657]/30 blur-3xl" />
+    <div className="blob absolute right-0 top-24 h-64 w-64 rounded-full bg-pink-200/60 blur-3xl" />
+    <div className="blob absolute -bottom-12 left-1/3 h-72 w-72 rounded-full bg-rose-200/60 blur-3xl" />
+  </div>
 
+  <div className="mx-auto max-w-7xl px-6 md:px-8">
+    <div className="grid md:grid-cols-2 items-center gap-8">
+      <div>
+        <SplitText
+          ref={heroTitleRef}
+          text={"Building\nwhat matters !"}
+          by="chars"
+          as="h1"
+          className="hero-heading split-heading"
+          elementProps={{
+            className: "inline-block"
+          }}
+        />
+        <div ref={heroSubRef} className="mt-2"> {/* Reduced from mt-4 to mt-2 */}
+          <SplitText
+            text="VIT, Pune — A student community of builders, designers, and innovators."
+            by="words"
+            as="p"
+            className="hero-subheading"
+          />
         </div>
+        <div className="mt-6 flex flex-wrap items-center gap-3 h-[100px] w-[600px]"> {/* Reduced from mt-8 to mt-6 */}
+          {/* Primary Button (filled with #a54657) */}
+          <MagneticButton className="fire-hover btn-csi rounded-2xl px-1 py-3 magnetic group-btn mx-3">
+            Join CSI <ArrowRight className="h-4 w-4" />
+          </MagneticButton>
 
-        <div className="mx-auto max-w-7xl px-4">
-          <div className="grid items-center gap-10 md:grid-cols-2">
-            <div>
-              <SplitText
-                ref={heroTitleRef}
-                text={"Building\nwhat matters !"}
-                by="chars"
-                as="h1"
-                className="split-heading text-balance text-4xl font-black tracking-tight text-[#a54657] sm:text-5xl md:text-6xl"
-              />
-              <div ref={heroSubRef} className="mt-4">
-                <SplitText
-                  text="VIT, Pune — A student community of builders, designers, and innovators."
-                  by="words"
-                  as="p"
-                  className="text-lg text-slate-600 md:text-xl"
-                />
-              </div>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                {/* Primary Button (filled with #a54657) */}
-              {/* Primary (filled) */}
-<MagneticButton className="fire-hover btn-csi rounded-2xl px-6 py-3 magnetic group-btn">
-  Join CSI <ArrowRight className="h-4 w-4" />
-</MagneticButton>
-
-{/* Secondary (outline) */}
-<MagneticButton className="fire-hover btn-csi-outline rounded-2xl px-6 py-3 magnetic">
-  Explore Events <Calendar className="h-4 w-4" />
-</MagneticButton>
-
-
-              </div>
-              <div className="mt-10 flex items-center gap-4 text-sm text-slate-500">
-                <div className="h-[1px] w-24 bg-slate-300" />
-                Scroll to discover <ChevronDown className="h-4 w-4" />
-              </div>
-            </div>
-            <div className="relative">
-              {/* hero illustration / collage */}
-              <div className="aspect-[4/3] w-full rounded-3xl border border-slate-200 bg-white/70 p-2 shadow-lg backdrop-blur anim-img">
-                <div
-                  className="h-full w-full rounded-2xl border-2 border-dashed border-slate-300 grid place-items-center text-slate-400 transition-transform will-change-transform"
-                  onMouseMove={(e) => {
-                    const el = e.currentTarget;
-                    const rect = el.getBoundingClientRect();
-                    const px = (e.clientX - rect.left) / rect.width;
-                    const py = (e.clientY - rect.top) / rect.height;
-                    gsap.to(el, {
-                      rotateY: (px - 0.5) * 6,
-                      rotateX: (0.5 - py) * 6,
-                      duration: 0.35,
-                      ease: "power3.out",
-                    });
-                  }}
-                  onMouseLeave={(e) =>
-                    gsap.to(e.currentTarget, {
-                      rotateX: 0,
-                      rotateY: 0,
-                      duration: 0.5,
-                      ease: "expo.out",
-                    })
-                  }
-                >
-                  <img
-                    src={image}
-                    alt="Hero"
-                    className="h-full w-full object-cover rounded-2xl"
-                  />
-                </div>
-              </div>
-              <div
-                className="absolute -left-6 -top-6 hidden h-16 w-16 rounded-2xl bg-white p-3 shadow md:block"
-                data-parallax="60"
-              >
-                <Users className="h-full w-full text-slate-700" />
-              </div>
-              <div
-                className="absolute -right-6 bottom-10 hidden h-16 w-16 rounded-2xl bg-white p-3 shadow md:block"
-                data-parallax="40"
-              >
-                <Calendar className="h-full w-full text-slate-700" />
-              </div>
-            </div>
+          {/* Secondary (outline) */}
+          <MagneticButton className="fire-hover btn-csi-outline rounded-2xl px-6 py-3 magnetic">
+            Explore Events <Calendar className="h-4 w-4" />
+          </MagneticButton>
+        </div>
+        <div className="mt-8 flex items-center gap-4 text-sm text-slate-500"> {/* Reduced from mt-10 to mt-8 */}
+          <div className="h-[1px] w-24 bg-slate-300" />
+          Scroll to discover <ChevronDown className="h-4 w-4" />
+        </div>
+      </div>
+      <div className="relative">
+        {/* hero illustration / collage */}
+        <div className="aspect-[4/3] max-w-xl rounded-3xl border border-slate-200 bg-white/70 p-2 shadow-lg backdrop-blur anim-img">
+          <div
+            className="h-full w-full rounded-2xl border-2 border-dashed border-slate-300 grid place-items-center text-slate-400 transition-transform will-change-transform"
+            onMouseMove={(e) => {
+              const el = e.currentTarget;
+              const rect = el.getBoundingClientRect();
+              const px = (e.clientX - rect.left) / rect.width;
+              const py = (e.clientY - rect.top) / rect.height;
+              gsap.to(el, {
+                rotateY: (px - 0.5) * 6,
+                rotateX: (0.5 - py) * 6,
+                duration: 0.01,
+                ease: "none",
+              });
+            }}
+            onMouseLeave={(e) =>
+              gsap.to(e.currentTarget, {
+                rotateX: 0,
+                rotateY: 0,
+                duration: 0.5,
+                ease: "expo.out",
+              })
+            }
+          >
+            <img
+              src={image}
+              alt="Hero"
+              className="h-full w-full object-cover rounded-2xl"
+            />
           </div>
         </div>
-      </section>
+        <div
+          className="absolute -left-6 -top-6 hidden h-16 w-16 rounded-2xl bg-white p-3 shadow md:block"
+          data-parallax="60"
+        >
+          <Users className="h-full w-full text-slate-700" />
+        </div>
+        <div
+          className="absolute -right-6 bottom-10 hidden h-16 w-16 rounded-2xl bg-white p-3 shadow md:block"
+          data-parallax="40"
+        >
+          <Calendar className="h-full w-full text-slate-700" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
       {/* Page-level styles */}
       <style jsx global>{`
+      /* Custom heading styles */
+      .hero-heading {
+        color: #5c1f2b;
+        font-size: clamp(2.5rem, 5vw, 3.75rem);
+        font-weight: 1000; /* This is equivalent to font-black */
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        font-size: 5rem;
+        margin-bottom: 0.5rem; /* Added to control spacing below heading */
+      }
+      
+      .hero-subheading {
+        color: #5c1f2b;
+        opacity: 0.8;
+        font-size: 1.125rem;
+        line-height: 1.6;
+        font-weight: 400;
+        line-height: 1.4; /* Reduced from 1.6 */  
+        margin-bottom: 0; /* Remove default margin */
+      }
+      
+      @media (min-width: 768px) {
+        .hero-subheading {
+          font-size: 1.25rem;
+        }
+      }
+      
+      /* Ensure the characters inherit the font weight */
+      .split-wrapper .char {
+        font-weight: inherit !important;
+      }
 
       :root{
   --csi:#a54657;
@@ -536,11 +562,11 @@ export default function HeroSection() {
         }
 
         /* Hide default cursor on capable devices (desktop) to use our custom one */
-        @media (hover: hover) and (pointer: fine) {
-          html {
-            cursor: none;
-          }
-        }
+        // @media (hover: hover) and (pointer: fine) {
+        //   html {
+        //     cursor: none;
+        //   }
+        // }
 
         .custom-cursor {
           transition: transform 0.12s ease, background-color 0.25s ease,
@@ -622,4 +648,3 @@ export default function HeroSection() {
     </div>
   );
 }
-
