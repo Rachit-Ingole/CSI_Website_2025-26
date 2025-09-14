@@ -19,11 +19,11 @@ const Navbar = () => {
   };
 
   return (
-    <div className="fixed top-0 left-0 w-full flex items-center justify-center p-4 font-sans z-50 bg-transparent">
+    <div className="fixed top-0 left-0 w-full flex items-center justify-center mt-2 font-sans z-50 bg-transparent overflow-hidden">
       <motion.div
         layout
         transition={{ type: "spring", stiffness: 250, damping: 22 }}
-        className={`flex items-center bg-[#a54657] ${isExpanded ? "rounded-2xl px-4 py-1" : "rounded-full p-2"
+        className={`flex items-center bg-[#a54657] overflow-hidden ${isExpanded ? "rounded-2xl px-2 " : "rounded-full p-1"
           }`}
       >
         {/* Left Nav */}
@@ -48,7 +48,7 @@ const Navbar = () => {
                     className="px-4 py-2 rounded-full text-white font-medium 
                                bg-[#853847] hover:bg-[#75303d] 
                                border-2 border-red-300 hover:border-red-400 
-                               transition-colors duration-300 block"
+                               transition-colors duration-300 block text-lg"
                   >
                     {item}
                   </Link>
@@ -99,7 +99,7 @@ const Navbar = () => {
                     className="px-4 py-2 rounded-full text-white font-medium 
                                bg-[#853847] hover:bg-[#75303d] 
                                border-2 border-red-300 hover:border-red-400 
-                               transition-colors duration-300 block"
+                               transition-colors duration-300 block text-lg"
                   >
                     {item}
                   </Link>

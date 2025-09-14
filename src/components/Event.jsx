@@ -147,9 +147,9 @@ export default function EventCarousel() {
             >
             </div>
 
-            <div ref={titleRef} className="absolute top-8 left-8 z-20">
-                <div className="title text-4xl audiowide uppercase">Events</div>
-                <div className="w-24 h-1 mt-2" style={{ backgroundColor: "#ff6b7d" }}></div>
+            <div className="absolute top-2 left-5 z-20">
+                <div id="title" className="title text-5xl  uppercase">Events</div>
+                <div className="w-24 h-1" style={{backgroundColor:"#ff6b7d"}}></div>
             </div>
 
             <div id = "event-section" className="w-full h-full relative flex-1">

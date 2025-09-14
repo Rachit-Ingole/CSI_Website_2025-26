@@ -98,8 +98,8 @@ export default function AboutUs(){
         <>
             <div ref={containerRef} className={`relative w-[${panelsData.length * 100}vw] h-screen flex overflow-x-hidden`}>
                 <div ref={title} className="absolute top-2 left-5 z-20">
-                    <div id="title" className="title text-4xl audiowide uppercase">About Us</div>
-                    <div className="w-24 h-1 mt-2" style={{backgroundColor:"#ff6b7d"}}></div>
+                    <div id="title" className="title text-5xl  uppercase">About Us</div>
+                    <div className="w-24 h-1" style={{backgroundColor:"#ff6b7d"}}></div>
                 </div>
                 
                 <div className="absolute bottom-0 left-0 w-full h-1 z-20" style={{ backgroundColor: 'rgba(156, 163, 175, 0.3)' }}>
@@ -113,10 +113,10 @@ export default function AboutUs(){
                 {panelsData.map((panel, index) => (
                     <div key={panel.id} className="panel w-screen h-full flex-shrink-0 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
                         <div className="flex h-full w-full flex-col justify-end sm:justify-center items-center sm:ml-10"> 
-                            <div className="text-lg font-bold mb-2 uppercase">{panel.cardName}</div>
-                            <h1 className="text-4xl mb-10 text-[#ff6b7d] text-center audiowide uppercase">{panel.title}</h1>
+                            <div className="text-xl font-bold mb-2 uppercase">{panel.cardName}</div>
+                            <h1 className="text-5xl mb-10 text-[#ff6b7d] text-center audiowide uppercase">{panel.title}</h1>
                             <div className="w-24 h-1 mt-2" style={{backgroundColor:"#ff6b7d"}}></div>
-                            <p className="text-center font-bold text-xl px-10 mt-2">{renderContent(panel.content)}</p>
+                            <p className="text-center font-bold text-2xl px-10 mt-2">{renderContent(panel.content)}</p>
                         </div>
                         <div className="flex md:col-span-2 w-full h-full sm:items-center sm:justify-center overflow-visible hide-scrollbar hover:px-0">
                             <div className="polaroid flex m-auto overflow-visible hide-scrollbar">
