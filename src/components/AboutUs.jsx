@@ -2,6 +2,9 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import csiLogo from '/logo.png'
 import team2425 from '../assets/Team_2024-25.jpg'
+import AboutUs2 from '../assets/AboutUs2.jpeg'
+import AboutUs3 from '../assets/AboutUs3.jpg'
+import AboutUs4 from '../assets/AboutUs4.jpg'
 import { useMemo, useRef, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger,useGSAP);
@@ -25,23 +28,23 @@ const panelsData = [
         cardName: "What We Do",
         title: "Workshops, Hackathons & More",
         content: "From **hands-on workshops** on AI, Blockchain, and coding to **thrilling hackathons and competitions**, we create experiences that blend learning, collaboration, and creativity.",
-        image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&h=400&fit=crop",
-        imageTitle:"Workshop"
+        image: AboutUs2,
+        imageTitle:"GitHub Copilot Workshop"
     },
     {
         id: 3,
         cardName: "Industry & Growth",
         title: "Learning Beyond Classrooms",
         content: "We bring **industry experts** for talks, guide student projects, and encourage **innovation that solves real-world problems**. CSI is where ideas grow into impact.",
-        image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop",
-        imageTitle:"Industry"
+        image: AboutUs3,
+        imageTitle:"MLOps Speaker Session"
     },
     {
         id: 4,
         cardName: "Community",
         title: "A Thriving Tech Family",
         content: "With **passionate members** and countless **success stories**, CSI VIT Pune is more than a club—it's a **family** where friendships, skills, and futures are built together.",
-        image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&h=400&fit=crop",
+        image: AboutUs4,
         imageTitle:"Community"
     }
 ];
