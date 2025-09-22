@@ -384,16 +384,20 @@ export default function HeroSection() {
   <div className="pt-[100px] sm:mx-auto ">
     <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-6 md:gap-12 px-4 sm:px-8">
       <div className="flex flex-col items-center md:items-start justify-center text-center md:text-left py-12 md:py-0">
-        <h1 className="text-4xl sm:text-5xl md:text-[85px] text-[#a54657] audiowide font-bold leading-tight">Building What Matters.</h1>
+        <div className="flex flex-col items-center justify-center">
+        <h1 className="text-5xl sm:text-5xl md:text-[85px] text-[#a54657] audiowide font-bold leading-tight">Building What Matters.</h1>
         <h1 className="text-base sm:text-lg md:text-2xl mt-4"> COMPUTER SOCIETY OF INDIA STUDENT BRANCH, VIT PUNE</h1>
-        <div className="mt-6 flex flex-col sm:flex-row justify-center items-center gap-3 w-full"> {/* Reduced from mt-8 to mt-6 */}
+        </div>
+        <div className="mt-6 flex flex-wrap justify-center items-center gap-3 h-[100px] w-[600px]">
+          {" "}
+          {/* Reduced from mt-8 to mt-6 */}
           {/* Primary Button (filled with #a54657) */}
-          <MagneticButton className="fire-hover btn-csi-outline text-base sm:text-lg px-4 py-2 sm:px-6 sm:py-3">
+          <MagneticButton className="fire-hover btn-csi text-lg rounded-2xl px-1 py-3 magnetic group-btn mx-3">
             CODEFLIX <ArrowRight className="h-4 w-4" />
           </MagneticButton>
 
           {/* Secondary (outline) */}
-          <MagneticButton className="fire-hover btn-csi-outline text-sm sm:text-base rounded-2xl px-4 py-2 sm:px-6 sm:py-3 magnetic">
+          <MagneticButton className="fire-hover btn-csi-outline text-lg rounded-2xl px-6 py-3 magnetic">
             Explore Events <Calendar className="h-4 w-4" />
           </MagneticButton>
         </div>
