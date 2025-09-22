@@ -2,10 +2,10 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { useRef, useState, useEffect } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import EventImg from "../assets/codeflix (48 of 51).jpg";
-import hackathonImg from "../assets/Codeflix 18-01-25 -4.JPG";
-import CSI25 from "../assets/Codeflix 18-01-25 -2.JPG";
-import Hackathon from "../assets/CSI Codeflix (31 of 33).jpg";
+import EventImg from "../assets/Event1.jpg";
+import hackathonImg from "../assets/Event2.JPG";
+import CSI25 from "../assets/Event3.JPG";
+import Hackathon from "../assets/Event4.jpg";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
