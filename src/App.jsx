@@ -9,6 +9,7 @@ import Event from './components/Event';
 import HeroSection from './components/HeroSection';
 import './index.css'
 import Footer from './components/Footer';
+
 export default function App() {
   const [loading, setLoading] = useState(true);
 
@@ -17,15 +18,21 @@ export default function App() {
     return () => clearTimeout(timer);
   }, []);
 
-  if(loading) return <Loader/>;
+  if (loading) return <Loader />;
 
   return (
     <>
       <BrowserRouter>
-        <HeroSection />
-        <Navbar />  
-        <AboutUs />
-        <Event />
+        <div id="home">
+          <HeroSection />
+        </div>
+        <Navbar />
+        <div id="about">
+          <AboutUs />
+        </div>
+        <div id="events">
+          <Event />
+        </div>
         <Footer />
       </BrowserRouter>
     </>
