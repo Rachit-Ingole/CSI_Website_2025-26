@@ -8,6 +8,7 @@ import AboutUs from './components/AboutUs';
 import Event from './components/Event';
 import HeroSection from './components/HeroSection';
 import './index.css'
+import MeetTheTeam from './components/MeetTheTeam';
 import Footer from './components/Footer';
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -26,6 +27,7 @@ export default function App() {
         <Navbar />  
         <AboutUs />
         <Event />
+        <MeetTheTeam />
         <Footer />
       </BrowserRouter>
     </>
