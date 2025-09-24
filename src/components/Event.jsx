@@ -1,215 +1,239 @@
-"use client"
-import { useEffect, useRef, useState, useCallback } from "react"
-import { gsap } from "gsap"
-import { CalendarDays, ArrowLeft, ArrowRight } from "lucide-react"
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { useRef, useState, useEffect } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import EventImg from "../assets/Event1.jpg";
+import hackathonImg from "../assets/Event2.JPG";
+import CSI25 from "../assets/Event3.JPG";
+import Hackathon from "../assets/Event4.jpg";
 
-const events = [
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const eventsData = [
     {
-        title: "GitHub Workshop",
-        date: "10th Sept 2025",
-        info: "Hands-on session on Git & GitHub essentials",
-        img: "https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?w=1200&auto=format&fit=crop&q=80",
+        id: 1,
+        title: "Codeflix 2025",
+        content:
+            "An immersive **coding marathon** where developers, innovators, and tech enthusiasts come together **to create, collaborate, and compete**",
+        image: EventImg,
+        imageTitle: "Event",
     },
     {
-        title: "CODEFLIX",
-        date: "15th Sept 2025",
-        info: "A coding marathon with exciting challenges",
-        img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&auto=format&fit=crop&q=80",
+        id: 2,
+        title: "BugFather",
+        content:
+            "**BugFather** is an innovative event designed **to detect, track, and manage** software bugs efficiently.",
+        image: hackathonImg,
+        imageTitle: "Workshop",
     },
     {
-        title: "Art Fest",
-        date: "20th Sept 2025",
-        info: "Celebrating art, music and creativity together",
-        img: "https://plus.unsplash.com/premium_photo-1663937576067-14a5dde2f326?q=80&w=1170&auto=format&fit=crop&q=80",
-    }, {
-        title: "GitHub Workshop",
-        date: "10th Sept 2025",
-        info: "Hands-on session on Git & GitHub essentials",
-        img: "https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?w=1200&auto=format&fit=crop&q=80",
+        id: 3,
+        title: "CSI 2025",
+        content:
+            "**CSI 2025** is the **ultimate tech fest** and innovation showcase, bringing together enthusiasts, developers, and innovators from across domains.",
+        image:
+            CSI25,
+        imageTitle: "Tech Talk",
     },
     {
-        title: "CODEFLIX",
-        date: "15th Sept 2025",
-        info: "A coding marathon with exciting challenges",
-        img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&auto=format&fit=crop&q=80",
+        id: 4,
+        title: "CodeFlix 2025- Hackathon",
+        content:
+            "A high-energy, **24-hour coding marathon** where innovative minds come together to build creative solutions across **AI, Web, and Blockchain technologies.**",
+        image:
+            Hackathon,
+        imageTitle: "Community Meet",
+    },
+];
+
+const TimelineData = [
+    {
+        id: 1,
+        cardName: "GitHub Copilot Workshop",
+        date: "16 Sept 2025",
+        time: "3 PM",
     },
     {
-        title: "Art Fest",
-        date: "20th Sept 2025",
-        info: "Celebrating art, music and creativity together",
-        img: "https://plus.unsplash.com/premium_photo-1663937576067-14a5dde2f326?q=80&w=1170&auto=format&fit=crop&q=80",
+        id: 2,
+        cardName: "Hackathon",
+        date: "16 Oct 2025",
+        time: "4 PM",
     },
-]
+    {
+        id: 3,
+        cardName: "Tech Talk",
+        date: "25 Nov 2025",
+        time: "3:30 PM",
+    },
+    {
+        id: 4,
+        cardName: "Community Meet",
+        date: "13 Dec 2025",
+        time: "11 AM",
+    },
+];
 
-export default function EventCarousel() {
-    const cardsRef = useRef([])
-    const [activeIndex, setActiveIndex] = useState(0)
-    const [prevIndex, setPrevIndex] = useState(0)
-    const scrolling = useRef(false)
-    const cursorRef = useRef(null)
-    const titleRef = useRef(null)
+export default function Event() {
+    const containerRef = useRef(null);
+    const timelineRef = useRef(null);
+    const progressBarRef = useRef(null);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [selectedImage, setSelectedImage] = useState(null);
 
-    useEffect(() => {
-        if (cardsRef.current[activeIndex] && cardsRef.current[prevIndex]) {
-            const direction = activeIndex > prevIndex ? 1 : -1
+    // Horizontal scroll + timeline
+    useGSAP(() => {
+        const container = containerRef.current;
+        if (!container) return;
 
-            gsap.to(cardsRef.current[prevIndex], {
-                x: direction > 0 ? -200 : 200,
-                opacity: 0,
-                duration: 0.6,
-                ease: "power3.inOut",
-            })
+        const sections = gsap.utils.toArray(".panel");
+        if (sections.length === 0) return;
 
-            gsap.fromTo(
-                cardsRef.current[activeIndex],
-                { x: direction > 0 ? 200 : -200, opacity: 0 },
-                { x: 0, opacity: 1, duration: 0.6, ease: "power3.inOut" },
-            )
-        }
-        setPrevIndex(activeIndex)
-    }, [activeIndex, prevIndex])
+        const totalScroll = container.scrollWidth - window.innerWidth;
 
-    const nextCard = useCallback(() => {
-        setActiveIndex((i) => (i < events.length - 1 ? i + 1 : i))
-    }, [])
+        const anim = gsap.to(sections, {
+            x: -totalScroll,
+            ease: "none",
+            scrollTrigger: {
+                trigger: container,
+                start: "top top",
+                pin: true,
+                scrub: 2,
+                snap: 1 / (sections.length - 1),
+                end: () => `+=${totalScroll}`,
+                onUpdate: (self) => {
+                    if (progressBarRef.current) {
+                        progressBarRef.current.style.width = `${self.progress * 100}%`;
+                    }
+                },
+                onEnter: () =>
+                    timelineRef.current &&
+                    gsap.to(timelineRef.current, { autoAlpha: 1, pointerEvents: "auto", duration: 0.25 }),
+                onEnterBack: () =>
+                    timelineRef.current &&
+                    gsap.to(timelineRef.current, { autoAlpha: 1, pointerEvents: "auto", duration: 0.25 }),
+                onLeave: () =>
+                    timelineRef.current &&
+                    gsap.to(timelineRef.current, { autoAlpha: 0, pointerEvents: "none", duration: 0.25 }),
+                onLeaveBack: () =>
+                    timelineRef.current &&
+                    gsap.to(timelineRef.current, { autoAlpha: 0, pointerEvents: "none", duration: 0.25 }),
+            },
+        });
 
-    const prevCard = useCallback(() => {
-        setActiveIndex((i) => (i > 0 ? i - 1 : i))
-    }, [])
-
-    useEffect(() => {
-        const section = document.querySelector("#event-section");
-        if (!section) return;
-
-        const handleWheel = (e) => {
-            // only handle scroll inside this section
-            if (!section.contains(e.target)) return;
-
-            e.preventDefault(); // only prevent default inside this section
-            if (scrolling.current) return;
-            scrolling.current = true;
-
-            if (e.deltaY > 0) nextCard();
-            else if (e.deltaY < 0) prevCard();
-
-            setTimeout(() => (scrolling.current = false), 700);
+        return () => {
+            if (anim.scrollTrigger) anim.scrollTrigger.kill();
+            anim.kill();
         };
-
-        section.addEventListener("wheel", handleWheel, { passive: false });
-        return () => section.removeEventListener("wheel", handleWheel);
-    }, [nextCard, prevCard]);
-
-
-
+    }, { scope: containerRef });
 
     useEffect(() => {
-        const cursor = cursorRef.current
+        const onResize = () => ScrollTrigger.refresh();
+        window.addEventListener("resize", onResize);
+        return () => window.removeEventListener("resize", onResize);
+    }, []);
 
-        const xTo = gsap.quickTo(cursor, "x", { duration: 0.3, ease: "power3.out" })
-        const yTo = gsap.quickTo(cursor, "y", { duration: 0.3, ease: "power3.out" })
-        const scaleXTo = gsap.quickTo(cursor, "scaleX", { duration: 0.6, ease: "elastic.out(1,0.3)" })
-        const scaleYTo = gsap.quickTo(cursor, "scaleY", { duration: 0.6, ease: "elastic.out(1,0.3)" })
+    const handleImageClick = (image) => {
+        setSelectedImage(image);
+        setIsModalOpen(true);
+    };
 
-        let lastX = 0
-        let lastY = 0
-
-        const moveCursor = (e) => {
-            const dx = e.clientX - lastX
-            const dy = e.clientY - lastY
-
-            xTo(e.clientX - 40)
-            yTo(e.clientY - 40)
-
-            const stretchX = gsap.utils.clamp(0.8, 1.4, 1 + dx / 100)
-            const stretchY = gsap.utils.clamp(0.8, 1.4, 1 + dy / 100)
-
-            scaleXTo(stretchX)
-            scaleYTo(stretchY)
-
-            lastX = e.clientX
-            lastY = e.clientY
-        }
-
-        window.addEventListener("mousemove", moveCursor)
-        return () => window.removeEventListener("mousemove", moveCursor)
-    }, [])
-
-    useEffect(() => {
-        if (titleRef.current) {
-            gsap.fromTo(titleRef.current, { y: -50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: "power3.out" })
-        }
-    }, [])
+    const renderContent = (content) => {
+        return content.split(/(\*\*.*?\*\*)/g).map((part, i) =>
+            part.startsWith("**") && part.endsWith("**") ? (
+                <span className="text-[#ff6b7d]" key={i}>
+                    {part.slice(2, -2)}
+                </span>
+            ) : (
+                part
+            )
+        );
+    };
 
     return (
-        <div className="relative w-screen h-screen bg-white flex flex-col">
+        <>
+            {/* Horizontal Scroll */}
             <div
-                ref={cursorRef}
+                ref={containerRef}
+                className="relative h-[calc(100vh-160px)] mt-6 mb-[160px] flex overflow-x-hidden"
+                style={{ width: "auto" }}
             >
-            </div>
+                <div className="absolute top-2 left-5 z-20">
+                    <div className="title text-5xl uppercase">Events</div>
+                    <div className="w-24 h-1" style={{ backgroundColor: "#ff6b7d" }} />
+                </div>
 
-            <div className="absolute top-2 left-5 z-20">
-                <div id="title" className="title text-5xl  uppercase">Events</div>
-                <div className="w-24 h-1" style={{backgroundColor:"#ff6b7d"}}></div>
-            </div>
+                {/* Progress Bar */}
+                <div
+                    className="absolute bottom-0 left-0 w-full h-1 z-20"
+                    style={{ backgroundColor: "rgba(156, 163, 175, 0.3)" }}
+                >
+                    <div ref={progressBarRef} className="h-full" style={{ width: "0%", backgroundColor: "#ff6b7d" }} />
+                </div>
 
-            <div id = "event-section" className="w-full h-full relative flex-1">
-                {events.map((event, i) => (
-                    <div
-                        key={i}
-                        ref={(el) => (cardsRef.current[i] = el)}
-                        className={`group absolute inset-0 w-full h-full text-white overflow-hidden transition-all duration-700 flex-shrink-0 ${i === activeIndex ? "opacity-100 scale-100" : "opacity-0 scale-95"
-                            }`}
-                        onMouseEnter={() => cursorRef.current.classList.add("opacity-100")}
-                        onMouseLeave={() => cursorRef.current.classList.remove("opacity-100")}
-                    >
-                        <div className="absolute top-32 left-1/2 transform -translate-x-1/2 flex items-center justify-center w-2/3 max-w-md z-20">
-                            <div className="flex w-full items-center justify-between relative">
-                                <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-white/80" />
-                                {events.map((_, i) => (
-                                    <div
-                                        key={i}
-                                        className={`w-4 h-4 rounded-full z-10 transition-all duration-500 border-2 ${i <= activeIndex
-                                            ? "bg-[#ff6b7d] border-black/30 shadow-lg"
-                                            : "bg-black/10 border-black/20"
-                                            }`}
-                                    />
-                                ))}
-                            </div>
-                        </div>
-
-                        <div className="absolute inset-0 w-full h-full">
-                            <div className="absolute inset-x-0 top-[150px] bottom-[150px] w-full overflow-hidden">
-                                <img
-                                    src={event.img}
-                                    alt={event.title}
-                                    className="w-full h-full object-cover"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
-
-                            </div>
-                        </div>
-
-                        <div className="relative p-8 flex flex-col justify-center h-full max-w-4xl mx-auto">
-                            <div className="fixed bottom-0 left-0 pb-50 pl-10">
-                                <h2 className="title text-6xl audiowide uppercase text-white mb-8 tracking-wide">{event.title}</h2>
-
-                                <div className="flex items-center mb-6 space-x-4 text-white/90">
-                                    <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: "#ff6b7d" }}>
-                                        <CalendarDays size={24} />
-                                    </div>
-                                    <span className="text-2xl font-medium">{event.date}</span>
-                                </div>
-
-                                <p className="text-xl text-white/80 leading-relaxed max-w-2xl">{event.info}</p>
-
-                                <div className="w-24 h-1 mt-2" style={{ backgroundColor: "#ff6b7d" }}></div>
+                {eventsData.map((panel) => (
+                    <div key={panel.id} className="panel w-screen h-full flex-shrink-0 flex items-center justify-center px-0">
+                        <div
+                            className="relative w-full h-[70%] bg-white flex items-center justify-center cursor-pointer"
+                            onClick={() => handleImageClick(panel.image)}
+                        >
+                            <img src={panel.image} alt={panel.imageTitle} className="w-full h-full object-cover" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
+                            <div className="absolute bottom-6 left-6 text-white max-w-[80%]">
+                                <div className="text-lg font-bold uppercase">{panel.cardName}</div>
+                                <h1 className="text-4xl md:text-5xl font-bold text-[#ff6b7d] uppercase">{panel.title}</h1>
+                                <p className="mt-2 text-lg font-medium leading-snug">{renderContent(panel.content)}</p>
                             </div>
                         </div>
                     </div>
                 ))}
             </div>
 
+            {/* Timeline */}
+            <div
+                ref={timelineRef}
+                className="fixed top-154 bottom-0 left-0 w-full bg-white z-30 border-t border-gray-300 opacity-0 pointer-events-none"
+                style={{ willChange: "opacity" }}
+            >
+                <div className="relative max-w-6xl mx-auto px-6 py-4">
+                    <div className="absolute top-6 left-0 w-full h-0.5 bg-black" />
+                    <div className="relative flex justify-between items-center">
+                        {TimelineData.map((event) => (
+                            <div key={event.id} className="flex flex-col items-center relative">
+                                <div className="w-5 h-5 bg-[#ff6b7d] rounded-full z-10 border-2 border-white shadow-md" />
+                                <div className="mt-2 text-center">
+                                    <div className="text-black text-base font-semibold">{event.cardName}</div>
+                                    <div className="text-gray-500 text-base">
+                                        {event.date} • {event.time}
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
 
-        </div >
-    )
+            {/* Modal */}
+            {isModalOpen && (
+                <div
+                    className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50"
+                    onClick={() => setIsModalOpen(false)}
+                >
+                    <div className="relative max-w-[90vw] max-h-[90vh]">
+                        <button
+                            onClick={() => setIsModalOpen(false)}
+                            className="absolute top-4 right-4 text-white text-3xl hover:text-gray-300 z-10"
+                        >
+                            ×
+                        </button>
+                        <img
+                            src={selectedImage}
+                            alt="Event Panel Image"
+                            className="max-w-full max-h-full object-contain"
+                            onClick={(e) => e.stopPropagation()}
+                        />
+                    </div>
+                </div>
+            )}
+        </>
+    );
 }
