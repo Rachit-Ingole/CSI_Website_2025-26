@@ -8,6 +8,7 @@ import AboutUs from './components/AboutUs';
 import Event from './components/Event';
 import HeroSection from './components/HeroSection';
 import './index.css'
+import MeetTheTeam from './components/MeetTheTeam';
 import Footer from './components/Footer';
 
 export default function App() {
@@ -32,6 +33,9 @@ export default function App() {
         </div>
         <div id="events">
           <Event />
+        </div>
+        <div id="team>
+          <MeetTheTeam />
         </div>
         <Footer />
       </BrowserRouter>
