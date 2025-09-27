@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 import logo from "../assets/logo.png";
 
 const Navbar = () => {
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const toggleNavbar = () => setIsExpanded((prev) => !prev);
@@ -15,13 +15,9 @@ const Navbar = () => {
   const handleLinkClick = (e, targetId) => {
     e.preventDefault();
     const targetElement = document.getElementById(targetId);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth' });
-    }
-    // Close mobile menu after clicking a link
-    if (isMobileMenuOpen) {
-      setIsMobileMenuOpen(false);
-    }
+    if (targetElement) targetElement.scrollIntoView({ behavior: "smooth" });
+    setIsExpanded(false);
+    setIsMobileMenuOpen(false);
   };
 
   const navLinkClasses = `px-4 py-2 rounded-full text-white font-medium 
@@ -30,25 +26,26 @@ const Navbar = () => {
                           transition-colors duration-300 block text-lg`;
 
   const navVariants = {
-    hidden: { opacity: 0, y: -15 },
-    visible: (i) => ({
-      opacity: 1,
-      y: 0,
-      transition: { delay: i * 0.1, duration: 0.35, ease: "easeOut" },
-    }),
-    exit: { opacity: 0, y: -15, transition: { duration: 0.2 } },
+    hidden: { opacity: 0, y: -40 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.42, 0, 0.58, 1] } },
+    exit: { opacity: 0, y: -40, transition: { duration: 0.7, ease: [0.42, 0, 0.58, 1] } },
   };
 
   const mobileMenuVariants = {
     hidden: { opacity: 0, y: "-100%" },
-    visible: { opacity: 1, y: "0%", transition: { duration: 0.4, ease: "easeInOut" } },
-    exit: { opacity: 0, y: "-100%", transition: { duration: 0.3, ease: "easeInOut" } },
+    visible: { opacity: 1, y: "0%", transition: { duration: 0.8, ease: [0.42, 0, 0.58, 1] } },
+    exit: { opacity: 0, y: "-100%", transition: { duration: 0.6, ease: [0.42, 0, 0.58, 1] } },
   };
 
   return (
     <div className="fixed top-0 left-0 w-full z-50">
       {/* Desktop Navbar */}
-      <div className="hidden md:flex w-full items-center justify-center mt-2 font-sans bg-transparent overflow-hidden">
+      <motion.div
+        initial={{ y: -80, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 1, ease: [0.42, 0, 0.58, 1] }}
+        className="hidden md:flex w-full items-center justify-center mt-2 font-sans bg-transparent overflow-hidden"
+      >
         <motion.div
           layout
           transition={{ type: "spring", stiffness: 250, damping: 22 }}
@@ -60,11 +57,17 @@ const Navbar = () => {
             {isExpanded && (
               <motion.nav
                 className="flex overflow-hidden space-x-3 mr-4 p-2"
-                initial="hidden" animate="visible" exit="exit"
+                initial="hidden"
+                animate="visible"
+                exit="exit"
               >
-                {["Home", "Events"].map((item, i) => (
-                  <motion.div key={item} custom={i} variants={navVariants} whileHover={{ scale: 1.1 }} className="overflow-hidden">
-                    <a href={`#${item.toLowerCase()}`} onClick={(e) => handleLinkClick(e, item.toLowerCase())} className={navLinkClasses}>
+                {["Home", "Events"].map((item) => (
+                  <motion.div key={item} variants={navVariants} whileHover={{ scale: 1.1 }}>
+                    <a
+                      href={`#${item.toLowerCase()}`}
+                      onClick={(e) => handleLinkClick(e, item.toLowerCase())}
+                      className={navLinkClasses}
+                    >
                       {item}
                     </a>
                   </motion.div>
@@ -84,7 +87,7 @@ const Navbar = () => {
               alt="Logo"
               className="w-8 h-8 -translate-x-1"
               animate={{ rotate: isExpanded ? 360 : 0 }}
-              transition={{ duration: 0.8, ease: "easeInOut" }}
+              transition={{ duration: 0.9, ease: [0.42, 0, 0.58, 1] }}
             />
           </motion.button>
 
@@ -92,11 +95,17 @@ const Navbar = () => {
             {isExpanded && (
               <motion.nav
                 className="flex overflow-hidden space-x-3 ml-4 p-2"
-                initial="hidden" animate="visible" exit="exit"
+                initial="hidden"
+                animate="visible"
+                exit="exit"
               >
-                {["Team", "About"].map((item, i) => (
-                  <motion.div key={item} custom={i} variants={navVariants} whileHover={{ scale: 1.1 }} className="overflow-hidden">
-                    <a href={`#${item.toLowerCase()}`} onClick={(e) => handleLinkClick(e, item.toLowerCase())} className={navLinkClasses}>
+                {["Team", "About"].map((item) => (
+                  <motion.div key={item} variants={navVariants} whileHover={{ scale: 1.1 }}>
+                    <a
+                      href={`#${item.toLowerCase()}`}
+                      onClick={(e) => handleLinkClick(e, item.toLowerCase())}
+                      className={navLinkClasses}
+                    >
                       {item}
                     </a>
                   </motion.div>
@@ -105,10 +114,15 @@ const Navbar = () => {
             )}
           </AnimatePresence>
         </motion.div>
-      </div>
+      </motion.div>
 
       {/* Mobile Hamburger Button */}
-      <div className="md:hidden fixed top-4 right-4 z-50">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.8, ease: [0.42, 0, 0.58, 1] }}
+        className="md:hidden fixed top-4 right-4 z-50"
+      >
         <motion.button
           onClick={toggleMobileMenu}
           whileTap={{ scale: 0.95 }}
@@ -116,8 +130,7 @@ const Navbar = () => {
         >
           <Menu size={28} />
         </motion.button>
-      </div>
-
+      </motion.div>
 
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
@@ -134,14 +147,17 @@ const Navbar = () => {
             </button>
             <nav className="flex flex-col items-center space-y-8">
               {navItems.map((item) => (
-                <a
+                <motion.a
                   key={item}
                   href={`#${item.toLowerCase()}`}
                   onClick={(e) => handleLinkClick(e, item.toLowerCase())}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 1, ease: [0.42, 0, 0.58, 1] }}
                   className="text-3xl text-white font-bold"
                 >
                   {item}
-                </a>
+                </motion.a>
               ))}
             </nav>
           </motion.div>
