@@ -50,6 +50,8 @@ const Volunteer = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionStatus, setSubmissionStatus] = useState(null);
   const [submittedData, setSubmittedData] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null);
+  const [isAlreadyRegistered, setIsAlreadyRegistered] = useState(false);
 
   const {
     register,
@@ -89,9 +91,12 @@ const Volunteer = () => {
         
         uniqueSubmissions.sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
         
-        // Auto-load the last submission into form fields
         if (uniqueSubmissions.length > 0) {
+          setIsAlreadyRegistered(true);
+          setSubmissionStatus('success');
           const lastSubmission = uniqueSubmissions[0];
+          setSubmittedData(lastSubmission);
+
           Object.keys(lastSubmission).forEach(key => {
             if (key !== 'submittedAt' && key !== 'id') {
               setValue(key, lastSubmission[key]);
@@ -99,6 +104,7 @@ const Volunteer = () => {
           });
         }
       } catch (error) {
+        console.error('Error loading submissions:', error);
       }
     };
     
@@ -113,10 +119,14 @@ const Volunteer = () => {
   }, []);
 
   const onSubmit = async (data) => {
+    if (isAlreadyRegistered) return;
+    
     setIsSubmitting(true);
     setSubmissionStatus(null);
+    setErrorMessage(null);
+    setIsAlreadyRegistered(false);
     try {
-      const response = await fetch("http://localhost:3051/api/v1/register-volunteer", {
+      const response = await fetch(`${import.meta.env.VITE_BACKEND_URL}/api/v1/register-volunteer`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -124,12 +134,32 @@ const Volunteer = () => {
         body: JSON.stringify(data),
       });
 
-      if (!response.ok) throw new Error("Submission failed");
+      const responseData = await response.json();
+
+      if (!response.ok) {
+        if (response.status === 409) {
+          // Email or VIT email already registered
+          if (responseData.error === 'Email already registered') {
+            setErrorMessage("This email is already registered. Please use a different email address.");
+          } else if (responseData.error === 'VIT Email already registered') {
+            setErrorMessage("This VIT email is already registered. Please use a different VIT email address.");
+          }
+          setIsAlreadyRegistered(true);
+          setSubmissionStatus('error');
+        } else if (response.status === 400) {
+          // Validation error
+          setErrorMessage("Please check your form data and try again.");
+          setSubmissionStatus('error');
+        } else {
+          throw new Error("Submission failed");
+        }
+        return;
+      }
 
       const submissionData = {
         ...data,
         submittedAt: new Date().toISOString(),
-        id: Date.now()
+        id: responseData.id || Date.now()
       };
       
       localStorage.setItem('volunteerSubmission', JSON.stringify(submissionData));
@@ -142,19 +172,17 @@ const Volunteer = () => {
       setSubmissionStatus('success');
       
     } catch (error) {
+      setErrorMessage("An error occurred while submitting your application. Please try again.");
       setSubmissionStatus('error');
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleSubmitAnother = () => {
-    setSubmissionStatus(null);
-    setSubmittedData(null);
-    window.location.reload();
-  };
+
 
   const handleDomainChange = (domain, checked) => {
+    if (submissionStatus === 'success' || isAlreadyRegistered) return;
     const current = selectedDomains;
     if (checked && current.length < 2) {
       setValue("domains", [...current, domain]);
@@ -210,6 +238,15 @@ const Volunteer = () => {
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-10">
+            
+            {/* Error Display */}
+            {submissionStatus === 'error' && errorMessage && (
+              <div className="p-6 bg-red-50 border border-red-200 rounded-xl">
+                <h3 className="text-xl font-medium text-red-800 mb-2">Submission Failed</h3>
+                <p className="text-red-700">{errorMessage}</p>
+              </div>
+            )}
+
             <div className="space-y-3">
               <label htmlFor="email" className="block text-lg font-medium text-[#a54657]">
                 Email <span className="text-[#ff6b7d]">*</span>
@@ -217,8 +254,9 @@ const Volunteer = () => {
               <input
                 id="email"
                 type="email"
+                disabled={submissionStatus === 'success' || isAlreadyRegistered}
                 {...register("email")}
-                className="w-full border-0 border-b-2 border-gray-300 rounded-none focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 px-4 py-3 text-lg transition-colors duration-200"
+                className={`w-full border-0 border-b-2 border-gray-300 rounded-none focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 px-4 py-3 text-lg transition-colors duration-200 ${(submissionStatus === 'success' || isAlreadyRegistered) ? 'opacity-60 cursor-not-allowed' : ''}`}
                 style={{ outline: 'none' }}
               />
               {errors.email && <p className="text-base text-[#ff6b7d] mt-1">{errors.email.message}</p>}
@@ -230,8 +268,9 @@ const Volunteer = () => {
               </label>
               <input
                 id="fullName"
+                disabled={submissionStatus === 'success' || isAlreadyRegistered}
                 {...register("fullName")}
-                className="w-full border-0 border-b-2 border-gray-300 rounded-none focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 px-4 py-3 text-lg transition-colors duration-200"
+                className={`w-full border-0 border-b-2 border-gray-300 rounded-none focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 px-4 py-3 text-lg transition-colors duration-200 ${(submissionStatus === 'success' || isAlreadyRegistered) ? 'opacity-60 cursor-not-allowed' : ''}`}
                 style={{ outline: 'none' }}
               />
               {errors.fullName && <p className="text-base text-[#ff6b7d] mt-1">{errors.fullName.message}</p>}
@@ -244,8 +283,9 @@ const Volunteer = () => {
               <input
                 id="vitEmail"
                 type="email"
+                disabled={submissionStatus === 'success' || isAlreadyRegistered}
                 {...register("vitEmail")}
-                className="w-full border-0 border-b-2 border-gray-300 rounded-none focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 px-4 py-3 text-lg transition-colors duration-200"
+                className={`w-full border-0 border-b-2 border-gray-300 rounded-none focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 px-4 py-3 text-lg transition-colors duration-200 ${(submissionStatus === 'success' || isAlreadyRegistered) ? 'opacity-60 cursor-not-allowed' : ''}`}
                 style={{ outline: 'none' }}
               />
               {errors.vitEmail && <p className="text-base text-[#ff6b7d] mt-1">{errors.vitEmail.message}</p>}
@@ -257,8 +297,9 @@ const Volunteer = () => {
               </label>
               <input
                 id="prn"
+                disabled={submissionStatus === 'success'}
                 {...register("prn")}
-                className="w-full border-0 border-b-2 border-gray-300 rounded-none focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 px-4 py-3 text-lg transition-colors duration-200"
+                className={`w-full border-0 border-b-2 border-gray-300 rounded-none focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 px-4 py-3 text-lg transition-colors duration-200 ${submissionStatus === 'success' ? 'opacity-60 cursor-not-allowed' : ''}`}
                 style={{ outline: 'none' }}
               />
               {errors.prn && <p className="text-base text-[#ff6b7d] mt-1">{errors.prn.message}</p>}
@@ -271,8 +312,9 @@ const Volunteer = () => {
               <input
                 id="contact"
                 type="tel"
+                disabled={submissionStatus === 'success'}
                 {...register("contact")}
-                className="w-full border-0 border-b-2 border-gray-300 rounded-none focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 px-4 py-3 text-lg transition-colors duration-200"
+                className={`w-full border-0 border-b-2 border-gray-300 rounded-none focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 px-4 py-3 text-lg transition-colors duration-200 ${submissionStatus === 'success' ? 'opacity-60 cursor-not-allowed' : ''}`}
                 style={{ outline: 'none' }}
               />
               {errors.contact && <p className="text-base text-[#ff6b7d] mt-1">{errors.contact.message}</p>}
@@ -290,8 +332,9 @@ const Volunteer = () => {
                       type="radio" 
                       id="bibwewadi" 
                       value="Bibwewadi" 
+                      disabled={submissionStatus === 'success'}
                       {...register("campus")}
-                      className="appearance-none w-5 h-5 border-2 border-gray-400 bg-white checked:bg-[#ff6b7d] checked:border-[#ff6b7d] focus:outline-none focus:ring-2 focus:ring-[#ff6b7d] focus:ring-opacity-50 cursor-pointer"
+                      className={`appearance-none w-5 h-5 border-2 border-gray-400 bg-white checked:bg-[#ff6b7d] checked:border-[#ff6b7d] focus:outline-none focus:ring-2 focus:ring-[#ff6b7d] focus:ring-opacity-50 cursor-pointer ${submissionStatus === 'success' ? 'opacity-60 cursor-not-allowed' : ''}`}
                     />
                     <div className="absolute inset-0 w-5 h-5 pointer-events-none flex items-center justify-center">
                       <div className={`w-2 h-2 bg-white rounded-full transition-opacity duration-200 ${selectedCampus === 'Bibwewadi' ? 'opacity-100' : 'opacity-0'}`}></div>
@@ -305,8 +348,9 @@ const Volunteer = () => {
                       type="radio" 
                       id="kondhwa" 
                       value="Kondhwa" 
+                      disabled={submissionStatus === 'success'}
                       {...register("campus")}
-                      className="appearance-none w-5 h-5 border-2 border-gray-400 bg-white checked:bg-[#ff6b7d] checked:border-[#ff6b7d] focus:outline-none focus:ring-2 focus:ring-[#ff6b7d] focus:ring-opacity-50 cursor-pointer"
+                      className={`appearance-none w-5 h-5 border-2 border-gray-400 bg-white checked:bg-[#ff6b7d] checked:border-[#ff6b7d] focus:outline-none focus:ring-2 focus:ring-[#ff6b7d] focus:ring-opacity-50 cursor-pointer ${submissionStatus === 'success' ? 'opacity-60 cursor-not-allowed' : ''}`}
                     />
                     <div className="absolute inset-0 w-5 h-5 pointer-events-none flex items-center justify-center">
                       <div className={`w-2 h-2 bg-white rounded-full transition-opacity duration-200 ${selectedCampus === 'Kondhwa' ? 'opacity-100' : 'opacity-0'}`}></div>
@@ -325,8 +369,9 @@ const Volunteer = () => {
               </label>
               <div className="relative w-full">
                 <select 
+                  disabled={submissionStatus === 'success'}
                   {...register("branch")}
-                  className="w-full border-0 border-b-2 border-gray-300 focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 px-4 py-3 text-base sm:text-lg transition-colors duration-200 appearance-none cursor-pointer block"
+                  className={`w-full border-0 border-b-2 border-gray-300 focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 px-4 py-3 text-base sm:text-lg transition-colors duration-200 appearance-none cursor-pointer block ${submissionStatus === 'success' ? 'opacity-60 cursor-not-allowed' : ''}`}
                   style={{ 
                     outline: 'none',
                     minWidth: '0',
@@ -357,8 +402,9 @@ const Volunteer = () => {
               </label>
               <input
                 id="division"
+                disabled={submissionStatus === 'success'}
                 {...register("division")}
-                className="w-full border-0 border-b-2 border-gray-300 rounded-none focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 px-4 py-3 text-lg transition-colors duration-200"
+                className={`w-full border-0 border-b-2 border-gray-300 rounded-none focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 px-4 py-3 text-lg transition-colors duration-200 ${submissionStatus === 'success' ? 'opacity-60 cursor-not-allowed' : ''}`}
                 style={{ outline: 'none' }}
               />
               {errors.division && <p className="text-base text-[#ff6b7d] mt-1">{errors.division.message}</p>}
@@ -376,9 +422,10 @@ const Volunteer = () => {
                       <input
                         type="checkbox"
                         id={domain}
+                        disabled={submissionStatus === 'success'}
                         checked={selectedDomains.includes(domain)}
                         onChange={(e) => handleDomainChange(domain, e.target.checked)}
-                        className="appearance-none w-5 h-5 border-2 border-gray-400 bg-white checked:bg-[#ff6b7d] checked:border-[#ff6b7d] focus:outline-none focus:ring-2 focus:ring-[#ff6b7d] focus:ring-opacity-50 cursor-pointer"
+                        className={`appearance-none w-5 h-5 border-2 border-gray-400 bg-white checked:bg-[#ff6b7d] checked:border-[#ff6b7d] focus:outline-none focus:ring-2 focus:ring-[#ff6b7d] focus:ring-opacity-50 cursor-pointer ${submissionStatus === 'success' ? 'opacity-60 cursor-not-allowed' : ''}`}
                       />
                       <div className="absolute inset-0 w-5 h-5 pointer-events-none flex items-center justify-center">
                         <svg className="w-3 h-3 text-white opacity-0" fill="currentColor" viewBox="0 0 20 20" style={{ opacity: selectedDomains.includes(domain) ? '1' : '0' }}>
@@ -407,9 +454,10 @@ const Volunteer = () => {
               </label>
               <textarea
                 id="experience"
+                disabled={submissionStatus === 'success'}
                 {...register("experience")}
                 rows={5}
-                className="w-full resize-none border-2 border-gray-300 rounded-lg px-4 py-3 focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 text-lg transition-colors duration-200"
+                className={`w-full resize-none border-2 border-gray-300 rounded-lg px-4 py-3 focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 text-lg transition-colors duration-200 ${submissionStatus === 'success' ? 'opacity-60 cursor-not-allowed' : ''}`}
                 style={{ outline: 'none' }}
               />
               {errors.experience && <p className="text-base text-[#ff6b7d] mt-1">{errors.experience.message}</p>}
@@ -422,9 +470,10 @@ const Volunteer = () => {
               </label>
               <textarea
                 id="newIdea"
+                disabled={submissionStatus === 'success'}
                 {...register("newIdea")}
                 rows={5}
-                className="w-full resize-none border-2 border-gray-300 rounded-lg px-4 py-3 focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 text-lg transition-colors duration-200"
+                className={`w-full resize-none border-2 border-gray-300 rounded-lg px-4 py-3 focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 text-lg transition-colors duration-200 ${submissionStatus === 'success' ? 'opacity-60 cursor-not-allowed' : ''}`}
                 style={{ outline: 'none' }}
               />
               {errors.newIdea && <p className="text-base text-[#ff6b7d] mt-1">{errors.newIdea.message}</p>}
@@ -437,9 +486,10 @@ const Volunteer = () => {
               </label>
               <textarea
                 id="whyCSI"
+                disabled={submissionStatus === 'success'}
                 {...register("whyCSI")}
                 rows={5}
-                className="w-full resize-none border-2 border-gray-300 rounded-lg px-4 py-3 focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 text-lg transition-colors duration-200"
+                className={`w-full resize-none border-2 border-gray-300 rounded-lg px-4 py-3 focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 text-lg transition-colors duration-200 ${submissionStatus === 'success' ? 'opacity-60 cursor-not-allowed' : ''}`}
                 style={{ outline: 'none' }}
               />
               {errors.whyCSI && <p className="text-base text-[#ff6b7d] mt-1">{errors.whyCSI.message}</p>}
@@ -457,9 +507,10 @@ const Volunteer = () => {
               </label>
               <textarea
                 id="questions"
+                disabled={submissionStatus === 'success'}
                 {...register("questions")}
                 rows={4}
-                className="w-full resize-none border-2 border-gray-300 rounded-lg px-4 py-3 focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 text-lg transition-colors duration-200"
+                className={`w-full resize-none border-2 border-gray-300 rounded-lg px-4 py-3 focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 text-lg transition-colors duration-200 ${submissionStatus === 'success' ? 'opacity-60 cursor-not-allowed' : ''}`}
                 style={{ outline: 'none' }}
               />
             </div>
@@ -471,9 +522,10 @@ const Volunteer = () => {
               </label>
               <textarea
                 id="additionalInfo"
+                disabled={submissionStatus === 'success'}
                 {...register("additionalInfo")}
                 rows={4}
-                className="w-full resize-none border-2 border-gray-300 rounded-lg px-4 py-3 focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 text-lg transition-colors duration-200"
+                className={`w-full resize-none border-2 border-gray-300 rounded-lg px-4 py-3 focus:ring-0 focus:border-[#ff6b7d] bg-gray-50 text-lg transition-colors duration-200 ${submissionStatus === 'success' ? 'opacity-60 cursor-not-allowed' : ''}`}
                 style={{ outline: 'none' }}
               />
             </div>
@@ -481,17 +533,17 @@ const Volunteer = () => {
             {/* Submit Button */}
             <div className="flex justify-between items-center pt-6">
               {submissionStatus === 'success' ? (
-                <button
-                  type="button"
-                  onClick={handleSubmitAnother}
-                  className="bg-green-600 hover:bg-green-700 text-white font-medium px-8 py-3 rounded-lg transition-colors duration-200 text-lg"
-                >
-                  Submit Another Response
-                </button>
+                <div className="bg-green-600 text-white font-medium px-8 py-3 rounded-lg text-lg">
+                  Application Submitted Successfully
+                </div>
+              ) : isAlreadyRegistered ? (
+                <div className="bg-orange-600 text-white font-medium px-8 py-3 rounded-lg text-lg cursor-not-allowed">
+                  Already Registered
+                </div>
               ) : (
                 <button
                   type="submit"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || isAlreadyRegistered}
                   className={`font-medium px-8 py-3 rounded-lg disabled:opacity-50 transition-colors duration-200 text-lg ${
                     submissionStatus === 'error' 
                       ? 'bg-red-600 hover:bg-red-700 text-white' 
@@ -500,9 +552,9 @@ const Volunteer = () => {
                 >
                   {isSubmitting 
                     ? "Submitting..." 
-                    : submissionStatus === 'error' 
+                    : submissionStatus === 'error' && !isAlreadyRegistered
                       ? "Failed - Try Again" 
-                      : "Submit Another Response"
+                      : "Submit Application"
                   }
                 </button>
               )}
@@ -515,7 +567,7 @@ const Volunteer = () => {
           {/* Success Display */}
           {submissionStatus === 'success' && submittedData && (
             <div className="mt-10 p-8 bg-green-50 border border-green-200 rounded-xl">
-              <h3 className="text-2xl font-medium text-green-800 mb-6">🎉 Application Submitted Successfully!</h3>
+              <h3 className="text-2xl font-medium text-green-800 mb-6">Application Submitted Successfully</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                 <div><strong className="text-green-700">Name:</strong> {submittedData.fullName}</div>
                 <div><strong className="text-green-700">Email:</strong> {submittedData.email}</div>
@@ -529,7 +581,7 @@ const Volunteer = () => {
                 <div className="md:col-span-2"><strong className="text-green-700">Submitted:</strong> {new Date(submittedData.submittedAt).toLocaleString()}</div>
               </div>
               <p className="mt-4 text-green-700">
-                Your application has been saved locally and submitted to our system. See you at the interviews!
+                Your application has been submitted to our system. See you at the interviews!
               </p>
             </div>
           )}
@@ -548,7 +600,7 @@ const Volunteer = () => {
         </div>
 
         <p className="mt-6 text-center text-md text-gray-500">
-          Made with <span className="text-[#a54657]">{"<3"}</span> by Team CSI
+          Developed by Team CSI
         </p>
       </div>
     </div>
