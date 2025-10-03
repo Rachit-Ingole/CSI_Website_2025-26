@@ -191,7 +191,7 @@ export default function Event() {
             {/* Timeline */}
             <div
                 ref={timelineRef}
-                className="fixed top-154 bottom-0 left-0 w-full bg-white z-30 border-t border-gray-300 opacity-0 pointer-events-none"
+                className="fixed bottom-0 left-0 w-full bg-white z-30 border-t border-gray-300 opacity-0 pointer-events-none"
                 style={{ willChange: "opacity" }}
             >
                 <div className="relative max-w-6xl mx-auto px-6 py-4">
